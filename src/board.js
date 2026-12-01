@@ -111,8 +111,8 @@ function reset(){
     state.player1_captures = 0;
     state.player2_captures = 0;
     state.game_won = false;
-    captures[0].textContent = "Player 1 captures: 0"
-    captures[1].textContent = "Player 2 captures: 0"
+    captures[0].textContent = "0"
+    captures[1].textContent = "0"
 }
 
 function remove(coords){
@@ -121,7 +121,7 @@ function remove(coords){
     state.board[coords[1][0]][coords[1][1]] = 0;
     removePiece(coords[1][0],coords[1][1])
     state[`player${state.turn}_captures`] += 1;
-    captures[state.turn - 1].textContent = `Player ${state.turn} captures: ` + String(state[`player${state.turn}_captures`])
+    captures[state.turn - 1].textContent = String(state[`player${state.turn}_captures`])
 }
 
 export { place, winCheck, countDirection, removalCheck, remove };
