@@ -1,16 +1,28 @@
 import {state} from './state.js'
-import { placePiece, removePiece } from './generator.js';
+import { placePiece, removePiece, renderSavedBoard } from './generator.js';
+import { showToast, saveState, loadLocalState } from './rendering.js';
 const check = {"t-l": [-1, -1], "t-m": [-1,0], "t-r": [-1, 1], "m-l": [0, -1], "m-r": [0, 1], "b-l": [1, -1], "b-m": [1, 0], "b-r": [1, 1]}
 const turn = document.querySelector(".turn p")
 const captures = [document.querySelector("#player_1_pieces p"), document.querySelector("#player_2_pieces p")]
 
+function updateTurnDisplay() {
+    turn.textContent = `Player ${state.turn}'s turn`;
+}
+
+loadLocalState();
+updateTurnDisplay();
+
+document.querySelector("#undo").addEventListener("click", undo);
+
 function place(r, c){
     if (!state.game_won){   
         if (state.board[r][c] == 0) {
+            state.last_placement.push([r, c])
+            state.last_capture.push([])
             switch (state.turn){
                 case 1:
                     state.board[r][c] = 1;
-                    placePiece(r,c)
+                    placePiece(r,c,1)
                     removalCheck(r, c)
                     turn.textContent = `Player 2's turn`
                     winCheck(r, c)
@@ -18,14 +30,24 @@ function place(r, c){
                     break;
                 case 2:
                     state.board[r][c] = 2;
-                    placePiece(r,c)
+                    placePiece(r,c,2)
                     removalCheck(r,c)
                     turn.textContent = `Player 1's turn`
                     winCheck(r, c)
                     state.turn = 1;
                     break;
             }
+            if (!state.game_won){
+                showToast(`Player ${state.turn}'s turn!`)
+            }
+            saveState()
         }
+        else{
+            showToast("Not an open spot")
+        }
+    }
+    else {
+        showToast("Game over—reset to play again")
     }
 }
 
@@ -44,7 +66,11 @@ function winCheck(r, c){
 
             if (count >= 5) {
                 turn.textContent = `Player ${state.turn} wins!`
+                showToast(`Player ${state.turn} wins!`)
+                state[`player${state.turn}_wins`] += 1
                 state.game_won = true;
+                state.last_capture = []
+                state.last_placement = []
             }
         }
 
@@ -107,21 +133,69 @@ function reset(){
         row.forEach(column => column.querySelector("circle")?.remove())
     });
     state.turn = 1
-    turn.textContent = `Player 1's turn`
+    updateTurnDisplay()
     state.player1_captures = 0;
     state.player2_captures = 0;
     state.game_won = false;
     captures[0].textContent = "Player 1 captures: 0"
     captures[1].textContent = "Player 2 captures: 0"
+    state.last_capture = []
+    state.last_placement = []
+    showToast("Game Reset")
+    saveState()
 }
 
 function remove(coords){
+    state.last_capture.at(-1).push(coords)
+
     state.board[coords[0][0]][coords[0][1]] = 0;
     removePiece(coords[0][0],coords[0][1])
+
     state.board[coords[1][0]][coords[1][1]] = 0;
     removePiece(coords[1][0],coords[1][1])
+
     state[`player${state.turn}_captures`] += 1;
     captures[state.turn - 1].textContent = `Player ${state.turn} captures: ` + String(state[`player${state.turn}_captures`])
+    showToast(`Player ${state.turn} got a capture!`)
 }
 
-export { place, winCheck, countDirection, removalCheck, remove };
+function undo() {
+    if (state.last_placement.length === 0){
+        updateTurnDisplay();
+        showToast("There is no move to undo");
+        return;
+    }
+
+    const piece_to_remove = state.last_placement.pop()
+    const pieces_to_replace = state.last_capture.pop()
+
+    const playerWhoMoved = state.turn === 1 ? 2 : 1;
+    const capturedPlayer = state.turn;
+
+    state.board[piece_to_remove[0]][piece_to_remove[1]] = 0;
+    removePiece(piece_to_remove[0], piece_to_remove[1]);
+
+    let pointsToRemove = 0;
+
+    for (const captureSet of pieces_to_replace) {
+        for (const [row, col] of captureSet) {
+            state.board[row][col] = capturedPlayer;
+            placePiece(row, col, capturedPlayer);
+        }
+
+        pointsToRemove += 1;
+    }
+
+    state[`player${playerWhoMoved}_captures`] -= pointsToRemove;
+
+    captures[playerWhoMoved - 1].textContent =
+        `Player ${playerWhoMoved} captures: ` +
+        state[`player${playerWhoMoved}_captures`];
+
+    state.turn = playerWhoMoved;
+    updateTurnDisplay();
+    showToast(`Undid Player ${playerWhoMoved}'s turn`)
+    saveState()
+}
+
+export { place, winCheck, countDirection, removalCheck, remove, undo };
