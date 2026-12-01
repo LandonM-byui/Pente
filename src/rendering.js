@@ -42,14 +42,3 @@ export function loadLocalState(){
     return true;
 }
 
-export function renderSavedBoard() {
-    for (let row = 0; row < state.board.length; row++) {
-        for (let col = 0; col < state.board[row].length; col++) {
-            const player = state.board[row][col];
-
-            if (player === 1 || player === 2) {
-                placePiece(row, col, player);
-            }
-        }
-    }
-}
