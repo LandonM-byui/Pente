@@ -69,10 +69,10 @@ function tileGenerator(x, y, id) {
     return tile
 }
 
-export function placePiece(r, c) {
+export function placePiece(r, c, p) {
     const piece = document.createElementNS(SVG_NAMESPACE, "circle");
 
-    piece.classList.add("piece", `player-${state.turn}`)
+    piece.classList.add("piece", `player-${p}`)
     piece.setAttribute("cx", "5");
     piece.setAttribute("cy", "5");
     piece.setAttribute("r", "3.5");

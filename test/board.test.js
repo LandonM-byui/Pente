@@ -134,6 +134,7 @@ describe('removalCheck', () => {
         state.board[5][7] = 2;
         state.board[5][8] = 1;
 
+        state.last_capture.push([])
         removalCheck(5, 5);
 
         assert.equal(state.board[5][6], 0);
@@ -149,6 +150,7 @@ describe('removalCheck', () => {
         state.board[5][8] = 2;
         state.board[5][9] = 1;
 
+        state.last_capture.push([])
         assert.doesNotThrow(() => removalCheck(5, 5));
         assert.equal(state.board[5][6], 2);
         assert.equal(state.board[5][7], 2);
