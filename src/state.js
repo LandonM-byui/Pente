@@ -8,5 +8,6 @@ export const state = {
     last_capture: [],
     game_won: false,
     player1_wins: 0,
-    player2_wins: 0
+    player2_wins: 0,
+    history: []
 };

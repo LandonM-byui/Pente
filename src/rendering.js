@@ -1,21 +1,51 @@
 import { state } from "./state.js";
 
 const STORAGE_KEY = "currentState";
+const historyList = document.getElementById("history-list");
+const historyEmpty = document.getElementById("history-empty");
+const historyCount = document.getElementById("history-count");
 
-export function showToast(message, duration = 3000) {
-  const container = document.getElementById("toast-container");
-  const toast = document.createElement("div");
-  toast.className = "toast";
-  toast.innerText = message;
-  container.appendChild(toast);
-  requestAnimationFrame(() => toast.classList.add("show"));
-  setTimeout(() => {
-    toast.classList.remove("show");
-    toast.addEventListener("transitionend", () => toast.remove(), { once: true });
-  }, duration);
+function updateHistorySummary() {
+  const count = state.history.length;
+  historyEmpty.hidden = count > 0;
+  historyCount.textContent = `${count} ${count === 1 ? "event" : "events"}`;
 }
 
-export function saveState(){
+function appendHistoryEntry(entry) {
+  const item = document.createElement("li");
+  const time = document.createElement("time");
+  const message = document.createElement("span");
+
+  time.dateTime = entry.timestamp;
+  time.textContent = new Date(entry.timestamp).toLocaleTimeString([], {
+    hour: "numeric",
+    minute: "2-digit"
+  });
+  message.textContent = entry.message;
+  item.append(time, message);
+  historyList.append(item);
+}
+
+export function recordHistory(message) {
+  const entry = {
+    message,
+    timestamp: new Date().toISOString()
+  };
+
+  state.history.push(entry);
+  appendHistoryEntry(entry);
+  updateHistorySummary();
+  historyList.scrollTop = historyList.scrollHeight;
+}
+
+export function renderHistory() {
+  historyList.replaceChildren();
+  state.history.forEach(appendHistoryEntry);
+  updateHistorySummary();
+  historyList.scrollTop = historyList.scrollHeight;
+}
+
+export function saveState() {
     const savedState = {
         board: state.board,
         turn: state.turn,
@@ -25,13 +55,14 @@ export function saveState(){
         last_capture: state.last_capture,
         game_won: state.game_won,
         player1_wins: state.player1_wins,
-        player2_wins: state.player2_wins
+        player2_wins: state.player2_wins,
+        history: state.history
     };
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
 }
 
-export function loadLocalState(){
+export function loadLocalState() {
     const savedState = localStorage.getItem(STORAGE_KEY);
 
     if (!savedState) {
@@ -39,6 +70,7 @@ export function loadLocalState(){
     }
 
     Object.assign(state, JSON.parse(savedState));
+    state.history ??= [];
     return true;
 }
 

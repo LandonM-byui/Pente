@@ -55,12 +55,20 @@
             </div>
           </section>
 
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="section-heading">
+              <h2 id="history-title">Game history</h2>
+              <span id="history-count">0 events</span>
+            </div>
+            <p id="history-empty" class="history-empty">Moves and captures will show up here.</p>
+            <ol id="history-list" class="history-list" aria-live="polite"></ol>
+          </section>
+
           <div class="game-controls">
             <button id="undo" type="button" disabled>Undo</button>
             <button id="reset" type="button">Reset game</button>
           </div>
         </aside>
-        <div id="toast-container"></div>
       </section>
     </main>
   </body>
