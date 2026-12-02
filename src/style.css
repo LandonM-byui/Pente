@@ -299,23 +299,56 @@ button {
   text-align: right;
 }
 
-#reset {
+.game-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.game-controls button {
   min-height: 40px;
-  border: 1px solid #b9c3b4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   border-radius: 4px;
-  background: transparent;
-  color: #435b42;
-  font-size: 13px;
+  padding: 0 10px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+#undo {
+  border: 1px solid #52694f;
+  background: #52694f;
+  color: #fffefa;
+}
+
+#undo:not(:disabled):hover {
+  transform: translateY(-1px);
+  border-color: #3f563d;
+  background: #3f563d;
+}
+
+#undo:disabled {
+  border-color: #dedacd;
+  background: #f0eee7;
+  color: #92958b;
+  cursor: not-allowed;
+}
+
+#reset {
+  border: 1px solid #b9c3b4;
+  background: transparent;
+  color: #435b42;
 }
 
 #reset:hover {
   background: #e9eee4;
 }
 
-#reset:focus-visible {
+.game-controls button:focus-visible {
   outline: 3px solid #9aaf82;
   outline-offset: 3px;
 }
@@ -339,7 +372,7 @@ button {
     align-items: start;
   }
 
-  #reset {
+  .game-controls {
     grid-column: 1 / -1;
   }
 }
@@ -390,7 +423,7 @@ button {
     grid-template-columns: 1fr;
   }
 
-  #reset {
+  .game-controls {
     grid-column: auto;
   }
 }
