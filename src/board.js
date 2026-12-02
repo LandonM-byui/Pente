@@ -1,24 +1,38 @@
 import {state} from './state.js'
 import { placePiece, removePiece, renderSavedBoard } from './generator.js';
-import { showToast, saveState, loadLocalState } from './rendering.js';
+import { recordHistory, renderHistory, saveState, loadLocalState } from './rendering.js';
 const check = {"t-l": [-1, -1], "t-m": [-1,0], "t-r": [-1, 1], "m-l": [0, -1], "m-r": [0, 1], "b-l": [1, -1], "b-m": [1, 0], "b-r": [1, 1]}
 const turn = document.querySelector(".turn p")
 const captures = [document.querySelector("#player_1_pieces p"), document.querySelector("#player_2_pieces p")]
+const undoButton = document.querySelector("#undo")
 
 function updateTurnDisplay() {
     turn.textContent = `Player ${state.turn}'s turn`;
 }
 
+function updateUndoButton() {
+    undoButton.disabled = state.last_placement.length === 0;
+}
+
+function updateCaptureDisplay(player) {
+    captures[player - 1].textContent = String(state[`player${player}_captures`]);
+}
+
 loadLocalState();
 updateTurnDisplay();
+updateUndoButton();
+updateCaptureDisplay(1);
+updateCaptureDisplay(2);
+renderHistory();
 
-document.querySelector("#undo").addEventListener("click", undo);
+undoButton.addEventListener("click", undo);
 
 function place(r, c){
     if (!state.game_won){   
         if (state.board[r][c] == 0) {
             state.last_placement.push([r, c])
             state.last_capture.push([])
+            recordHistory(`Player ${state.turn} placed at row ${r + 1}, column ${c + 1}.`)
             switch (state.turn){
                 case 1:
                     state.board[r][c] = 1;
@@ -37,23 +51,23 @@ function place(r, c){
                     state.turn = 1;
                     break;
             }
-            if (!state.game_won){
-                showToast(`Player ${state.turn}'s turn!`)
-            }
+            updateUndoButton();
             saveState()
         }
         else{
-            showToast("Not an open spot")
+            recordHistory(`No move: row ${r + 1}, column ${c + 1} is already occupied.`)
+            saveState()
         }
     }
     else {
-        showToast("Game over—reset to play again")
+        recordHistory("No move: the game is over. Reset to start a new game.")
+        saveState()
     }
 }
 
 function winCheck(r, c){
     if (state[`player${state.turn}_captures`] == 5){
-        console.log(`Player ${state.turn} wins!`)
+        recordHistory(`Player ${state.turn} wins by capturing five pairs.`)
     }
     else {
         const directions = ["m-r", "b-m", "b-r", "b-l"];
@@ -66,7 +80,7 @@ function winCheck(r, c){
 
             if (count >= 5) {
                 turn.textContent = `Player ${state.turn} wins!`
-                showToast(`Player ${state.turn} wins!`)
+                recordHistory(`Player ${state.turn} wins with five in a row.`)
                 state[`player${state.turn}_wins`] += 1
                 state.game_won = true;
                 state.last_capture = []
@@ -137,11 +151,12 @@ function reset(){
     state.player1_captures = 0;
     state.player2_captures = 0;
     state.game_won = false;
-    captures[0].textContent = "Player 1 captures: 0"
-    captures[1].textContent = "Player 2 captures: 0"
+    updateCaptureDisplay(1);
+    updateCaptureDisplay(2);
     state.last_capture = []
     state.last_placement = []
-    showToast("Game Reset")
+    updateUndoButton()
+    recordHistory("A new game started.")
     saveState()
 }
 
@@ -155,14 +170,15 @@ function remove(coords){
     removePiece(coords[1][0],coords[1][1])
 
     state[`player${state.turn}_captures`] += 1;
-    captures[state.turn - 1].textContent = `Player ${state.turn} captures: ` + String(state[`player${state.turn}_captures`])
-    showToast(`Player ${state.turn} got a capture!`)
+    updateCaptureDisplay(state.turn);
+    recordHistory(`Player ${state.turn} captured a pair.`)
 }
 
 function undo() {
     if (state.last_placement.length === 0){
         updateTurnDisplay();
-        showToast("There is no move to undo");
+        recordHistory("There is no move to undo.")
+        saveState()
         return;
     }
 
@@ -188,13 +204,12 @@ function undo() {
 
     state[`player${playerWhoMoved}_captures`] -= pointsToRemove;
 
-    captures[playerWhoMoved - 1].textContent =
-        `Player ${playerWhoMoved} captures: ` +
-        state[`player${playerWhoMoved}_captures`];
+    updateCaptureDisplay(playerWhoMoved);
 
     state.turn = playerWhoMoved;
     updateTurnDisplay();
-    showToast(`Undid Player ${playerWhoMoved}'s turn`)
+    updateUndoButton();
+    recordHistory(`Undid Player ${playerWhoMoved}'s move.`)
     saveState()
 }
 
