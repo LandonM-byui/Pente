@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f2e9" />
+    <title>Pente — a two-player game</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css" />
+    <script src="src/generator.js" type="module" defer></script>
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="site-header">
+        <h1 class="brand">Pente</h1>
+        <p>Get five in a row or capture five pairs to win.</p>
+        <div class="customization-menu">
+          <button class="customize-trigger" type="button" aria-expanded="false" aria-controls="customize-menu" aria-haspopup="dialog">
+            <span>Customize</span>
+            <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="customize-menu" id="customize-menu" role="dialog" aria-label="Customize pieces" hidden>
+            <div class="customize-heading">
+              <div>
+                <h2>Piece style</h2>
+                <p>Choose a look for each player.</p>
+              </div>
+              <button class="customize-close" type="button" aria-label="Close customization menu">×</button>
+            </div>
+            <form class="customize-form">
+              <fieldset>
+                <legend>Player 1</legend>
+                <label>
+                  <span>Color</span>
+                  <input type="color" name="player-1-color" value="#26342e" />
+                </label>
+                <label>
+                  <span>Shape</span>
+                  <select name="player-1-shape">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="triangle">Triangle</option>
+                  </select>
+                </label>
+              </fieldset>
+              <fieldset>
+                <legend>Player 2</legend>
+                <label>
+                  <span>Color</span>
+                  <input type="color" name="player-2-color" value="#fffdf6" />
+                </label>
+                <label>
+                  <span>Shape</span>
+                  <select name="player-2-shape">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="triangle">Triangle</option>
+                  </select>
+                </label>
+              </fieldset>
+            </form>
+            <button class="customize-reset" type="button">Reset piece styles</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="game-layout" aria-label="Pente game">
+        <div class="board-panel">
+          <div class="panel-heading">
+            <h2>Game board</h2>
+            <span>19 × 19</span>
+          </div>
+          <div class="board-frame">
+            <div class="board" aria-label="Pente game board"></div>
+          </div>
+          <div class="board-legend">
+            <span><i class="legend-stone black-stone" aria-hidden="true"></i> Player 1</span>
+            <span><i class="legend-stone white-stone" aria-hidden="true"></i> Player 2</span>
+            <span class="legend-tip">Click an intersection to place a stone.</span>
+          </div>
+        </div>
+
+        <aside class="game-sidebar" aria-label="Game status and controls">
+          <section class="turn status-card" aria-live="polite">
+            <span class="status-heading">Current turn</span>
+            <p>Player 1's turn</p>
+          </section>
+
+          <section class="capture-panel" aria-labelledby="capture-title">
+            <div class="section-heading">
+              <h2 id="capture-title">Captures</h2>
+              <span>First to 5 pairs wins</span>
+            </div>
+            <div class="captured_pieces">
+              <div class="capture-card" id="player_1_pieces">
+                <span class="capture-label">Player 1</span>
+                <p>0</p>
+              </div>
+              <div class="capture-card" id="player_2_pieces">
+                <span class="capture-label">Player 2</span>
+                <p>0</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="history-panel" aria-labelledby="history-title">
+            <div class="section-heading">
+              <h2 id="history-title">Game history</h2>
+              <span id="history-count">0 events</span>
+            </div>
+            <p id="history-empty" class="history-empty">Moves and captures will show up here.</p>
+            <ol id="history-list" class="history-list" aria-live="polite"></ol>
+          </section>
+
+          <div class="game-controls">
+            <button id="undo" type="button" disabled>Undo</button>
+            <button id="reset" type="button">Reset game</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
