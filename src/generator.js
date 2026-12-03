@@ -1,6 +1,7 @@
 import {state} from './state.js'
 import { place } from './board.js'
 import { loadLocalState } from './rendering.js'
+import { getPieceCustomization, initCustomize } from './customization.js'
 
 const board = document.querySelector(".board")
 
@@ -71,19 +72,36 @@ function tileGenerator(x, y, id) {
 }
 
 export function placePiece(r, c, p) {
-    const piece = document.createElementNS(SVG_NAMESPACE, "circle");
-
-    piece.classList.add("piece", `player-${p}`)
-    piece.setAttribute("cx", "5");
-    piece.setAttribute("cy", "5");
-    piece.setAttribute("r", "3.5");
+    const customization = getPieceCustomization()[p];
+    const piece = pieceGenerator(customization.shape);
+    piece.classList.add("piece", `player-${p}`);
+    piece.style.setProperty("--piece-color", customization.color);
     piece.setAttribute("pointer-events", "none");
 
     state.shown_board[r][c].append(piece);
 }
 
+function pieceGenerator(shape) {
+    if (shape === "square") {
+        const piece = document.createElementNS(SVG_NAMESPACE, "rect");
+        piece.setAttribute("x", "1.5"); piece.setAttribute("y", "1.5");
+        piece.setAttribute("width", "7"); piece.setAttribute("height", "7");
+        piece.setAttribute("rx", "0.7");
+        return piece;
+    }
+    const piece = document.createElementNS(SVG_NAMESPACE, shape === "circle" ? "circle" : "polygon");
+    if (shape === "circle") {
+        piece.setAttribute("cx", "5"); piece.setAttribute("cy", "5"); piece.setAttribute("r", "3.5");
+    } else if (shape === "diamond") {
+        piece.setAttribute("points", "5,1 9,5 5,9 1,5");
+    } else {
+        piece.setAttribute("points", "5,1 9,9 1,9");
+    }
+    return piece;
+}
+
 export function removePiece(r,c) {
-    state.shown_board[r][c].querySelector("circle")?.remove();
+            state.shown_board[r][c].querySelector(".piece")?.remove();
 }
 
 function rectGenerator(id) {
@@ -120,3 +138,8 @@ export function renderSavedBoard() {
 
 boardGenerator(board)
 renderSavedBoard();
+initCustomize();
+document.addEventListener("piece-customization-change", () => {
+    document.querySelectorAll(".piece").forEach((piece) => piece.remove());
+    renderSavedBoard();
+});

@@ -14,6 +14,56 @@
       <header class="site-header">
         <h1 class="brand">Pente</h1>
         <p>Get five in a row or capture five pairs to win.</p>
+        <div class="customization-menu">
+          <button class="customize-trigger" type="button" aria-expanded="false" aria-controls="customize-menu" aria-haspopup="dialog">
+            <span>Customize</span>
+            <span class="menu-glyph" aria-hidden="true"><i></i><i></i></span>
+          </button>
+          <div class="customize-menu" id="customize-menu" role="dialog" aria-label="Customize pieces" hidden>
+            <div class="customize-heading">
+              <div>
+                <h2>Piece style</h2>
+                <p>Choose a look for each player.</p>
+              </div>
+              <button class="customize-close" type="button" aria-label="Close customization menu">×</button>
+            </div>
+            <form class="customize-form">
+              <fieldset>
+                <legend>Player 1</legend>
+                <label>
+                  <span>Color</span>
+                  <input type="color" name="player-1-color" value="#26342e" />
+                </label>
+                <label>
+                  <span>Shape</span>
+                  <select name="player-1-shape">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="triangle">Triangle</option>
+                  </select>
+                </label>
+              </fieldset>
+              <fieldset>
+                <legend>Player 2</legend>
+                <label>
+                  <span>Color</span>
+                  <input type="color" name="player-2-color" value="#fffdf6" />
+                </label>
+                <label>
+                  <span>Shape</span>
+                  <select name="player-2-shape">
+                    <option value="circle">Circle</option>
+                    <option value="square">Square</option>
+                    <option value="diamond">Diamond</option>
+                    <option value="triangle">Triangle</option>
+                  </select>
+                </label>
+              </fieldset>
+            </form>
+            <button class="customize-reset" type="button">Reset piece styles</button>
+          </div>
+        </div>
       </header>
 
       <section class="game-layout" aria-label="Pente game">
