@@ -144,7 +144,7 @@ document.querySelector("#reset").addEventListener("click", reset)
 function reset(){
     state.board = state.board.map(row => row.map(() => 0))
     state.shown_board.forEach(row => {
-        row.forEach(column => column.querySelector("circle")?.remove())
+        row.forEach(column => column.querySelector(".piece")?.remove())
     });
     state.turn = 1
     updateTurnDisplay()

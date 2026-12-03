@@ -10,6 +10,8 @@
   --line: #dedacd;
   --paper: #fffefa;
   --wood: #eacb8d;
+  --player-1-color: #26342e;
+  --player-2-color: #fffdf6;
 }
 
 * {
@@ -36,6 +38,7 @@ button {
   display: flex;
   align-items: baseline;
   gap: 18px;
+  position: relative;
   padding: 25px 0 19px;
   border-bottom: 1px solid var(--line);
 }
@@ -54,6 +57,59 @@ button {
   color: var(--muted);
   font-size: 13px;
 }
+
+.customization-menu {
+  position: relative;
+  margin-left: auto;
+  align-self: center;
+}
+
+.customize-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--green);
+  padding: 6px 0 5px;
+  background: transparent;
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.customize-trigger:hover { color: var(--ink); border-color: var(--ink); }
+.menu-glyph { display: grid; gap: 3px; }
+.menu-glyph i { display: block; width: 14px; height: 1px; background: currentColor; }
+
+.customize-menu {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 260px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 15px;
+  background: var(--paper);
+  box-shadow: 0 10px 24px rgba(48, 54, 47, 0.12);
+}
+
+.customize-menu[hidden] { display: none; }
+.customize-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.customize-heading h2 { margin: 0; font-size: 15px; }
+.customize-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.customize-close { border: 0; padding: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.customize-form { display: grid; gap: 12px; }
+.customize-form fieldset { margin: 0; border: 1px solid #eeece4; padding: 10px; }
+.customize-form legend { padding: 0 4px; color: var(--green); font-size: 11px; font-weight: 700; }
+.customize-form label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; color: #50574e; font-size: 12px; }
+.customize-form input[type="color"] { width: 42px; height: 25px; border: 1px solid var(--line); padding: 2px; background: transparent; cursor: pointer; }
+.customize-form select { min-width: 112px; border: 1px solid var(--line); border-radius: 3px; padding: 4px 6px; background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; }
+.customize-reset { width: 100%; margin-top: 14px; border: 0; padding: 6px; background: #e9eee4; color: var(--green); font-size: 11px; cursor: pointer; }
+.customize-reset:hover { background: #dce6d8; }
 
 .game-layout {
   display: grid;
@@ -137,13 +193,13 @@ button {
 }
 
 .player-1 {
-  fill: #26342e;
+  fill: var(--piece-color, var(--player-1-color));
   stroke: #19231f;
   stroke-width: 0.35px;
 }
 
 .player-2 {
-  fill: #fffdf6;
+  fill: var(--piece-color, var(--player-2-color));
   stroke: #788078;
   stroke-width: 0.35px;
 }
@@ -154,6 +210,8 @@ button {
   transform-origin: center;
   animation: piece-drop 400ms ease-out both;
 }
+
+.piece.player-2 { stroke: color-mix(in srgb, var(--piece-color, #fffdf6) 55%, #30362f); }
 
 @keyframes piece-drop {
   0% {
@@ -190,12 +248,12 @@ button {
 }
 
 .black-stone {
-  background: #26342e;
+  background: var(--player-1-color);
 }
 
 .white-stone {
   border: 1px solid #92968c;
-  background: #fffdf6;
+  background: var(--player-2-color);
 }
 
 .legend-tip {
@@ -402,6 +460,8 @@ button {
     gap: 4px;
     padding: 18px 0 14px;
   }
+
+  .customization-menu { position: absolute; top: 18px; right: 0; }
 
   .brand {
     font-size: 28px;
