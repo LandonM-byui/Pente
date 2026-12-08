@@ -6,6 +6,11 @@ const turn = document.querySelector(".turn p")
 const captures = [document.querySelector("#player_1_pieces p"), document.querySelector("#player_2_pieces p")]
 const undoButton = document.querySelector("#undo")
 
+const selectedGame = Number(new URLSearchParams(window.location.search).get("game"));
+if (selectedGame >= 1 && selectedGame <= 3) {
+    state.game = selectedGame;
+}
+
 function updateTurnDisplay() {
     turn.textContent = `Player ${state.turn}'s turn`;
 }
