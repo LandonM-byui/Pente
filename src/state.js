@@ -1,4 +1,5 @@
 export const state = {
+    game: 1,
     turn : 1,
     board: Array.from({length: 17}, () => Array(17).fill(0)),
     shown_board: Array.from({length: 17}, () => Array(17).fill(null)),

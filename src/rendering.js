@@ -1,6 +1,5 @@
 import { state } from "./state.js";
 
-const STORAGE_KEY = "currentState";
 const historyList = document.getElementById("history-list");
 const historyEmpty = document.getElementById("history-empty");
 const historyCount = document.getElementById("history-count");
@@ -59,11 +58,12 @@ export function saveState() {
         history: state.history
     };
 
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+    localStorage.setItem(`game${state.game}`, JSON.stringify(savedState));
 }
 
 export function loadLocalState() {
-    const savedState = localStorage.getItem(STORAGE_KEY);
+  try{
+    const savedState = localStorage.getItem(`game${state.game}`);
 
     if (!savedState) {
         return false;
@@ -72,5 +72,8 @@ export function loadLocalState() {
     Object.assign(state, JSON.parse(savedState));
     state.history ??= [];
     return true;
+  } catch (error){
+    return false;
+  }
 }
 
