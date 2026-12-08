@@ -1,0 +1,162 @@
+.home-page,
+.instructions-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 20px;
+}
+
+.home-main,
+.instructions-main {
+  width: min(100%, 620px);
+  text-align: center;
+}
+
+.home-eyebrow {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-brand {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: clamp(56px, 12vw, 88px);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+
+.home-description {
+  margin: 12px 0 32px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.home-menu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-menu-link {
+  display: inline-flex;
+  min-width: 170px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--green);
+  border-radius: 4px;
+  padding: 0 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.home-menu-link:hover {
+  transform: translateY(-1px);
+}
+
+.home-menu-primary {
+  background: var(--green);
+  color: var(--paper);
+}
+
+.home-menu-primary:hover {
+  background: #3f563d;
+}
+
+.home-menu-secondary {
+  background: transparent;
+  color: var(--green);
+}
+
+.home-menu-secondary:hover {
+  background: #e9eee4;
+}
+
+.home-menu-link:focus-visible,
+.back-to-menu:focus-visible {
+  outline: 3px solid #9aaf82;
+  outline-offset: 3px;
+}
+
+.instructions-main {
+  width: min(100%, 680px);
+  text-align: left;
+}
+
+.back-to-menu {
+  display: inline-block;
+  margin-bottom: 36px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-to-menu:hover {
+  text-decoration: underline;
+}
+
+.instructions-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 8vw, 48px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.instructions-intro {
+  margin: 12px 0 24px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.instructions-card {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 24px;
+  background: var(--paper);
+}
+
+.instructions-card h2 {
+  margin: 0;
+  color: var(--green);
+  font-size: 16px;
+}
+
+.instructions-card p {
+  margin: 7px 0 20px;
+  color: #50574e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.instructions-card p:last-child {
+  margin-bottom: 0;
+}
+
+.instructions-play {
+  margin-top: 20px;
+}
+
+@media (max-width: 520px) {
+  .home-menu {
+    flex-direction: column;
+  }
+
+  .home-menu-link {
+    width: 100%;
+  }
+
+  .instructions-card {
+    padding: 18px;
+  }
+}
