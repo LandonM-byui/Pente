@@ -34,11 +34,11 @@ function applyLegendColors(customization) {
 
 export function initCustomize() {
     const trigger = document.querySelector(".customize-trigger");
-    const menu = document.querySelector("#customize-menu");
+    const menu = document.querySelector("#customize-menu.popup-menu");
     if (!trigger || !menu) return;
 
     const form = menu.querySelector(".customize-form");
-    const closeButton = menu.querySelector(".customize-close");
+    const closeButton = menu.querySelector(".popup-close");
     const resetButton = menu.querySelector(".customize-reset");
     const customization = getPieceCustomization();
     applyLegendColors(customization);

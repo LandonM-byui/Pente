@@ -29,6 +29,12 @@ button {
   font: inherit;
 }
 
+header {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+
 .game-shell {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
@@ -58,13 +64,13 @@ button {
   font-size: 13px;
 }
 
-.customization-menu {
+.customization-menu, .instructions-menu {
   position: relative;
   margin-left: auto;
   align-self: center;
 }
 
-.customize-trigger {
+.customize-trigger, .instructions-trigger {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -80,11 +86,11 @@ button {
   cursor: pointer;
 }
 
-.customize-trigger:hover { color: var(--ink); border-color: var(--ink); }
+.customize-trigger:hover, .instructions-trigger:hover { color: var(--ink); border-color: var(--ink); }
 .menu-glyph { display: grid; gap: 3px; }
 .menu-glyph i { display: block; width: 14px; height: 1px; background: currentColor; }
 
-.customize-menu {
+.popup-menu {
   position: absolute;
   z-index: 5;
   top: calc(100% + 12px);
@@ -97,11 +103,13 @@ button {
   box-shadow: 0 10px 24px rgba(48, 54, 47, 0.12);
 }
 
-.customize-menu[hidden] { display: none; }
-.customize-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-.customize-heading h2 { margin: 0; font-size: 15px; }
-.customize-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
-.customize-close { border: 0; padding: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.popup-menu[hidden] { display: none; }
+.popup-heading { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.popup-heading h2 { margin: 0; font-size: 15px; }
+.popup-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.popup-close { border: 0; padding: 0; background: transparent; color: var(--muted); font-size: 22px; line-height: 1; cursor: pointer; }
+.popup-menu > p { margin: 0; color: #50574e; font-size: 12px; line-height: 1.55; overflow-wrap: anywhere; max-height: 240px; overflow-y: auto; }
+.popup-menu > p + p { margin-top: 10px; }
 .customize-form { display: grid; gap: 12px; }
 .customize-form fieldset { margin: 0; border: 1px solid #eeece4; padding: 10px; }
 .customize-form legend { padding: 0 4px; color: var(--green); font-size: 11px; font-weight: 700; }

@@ -67,7 +67,12 @@ function place(r, c){
 
 function winCheck(r, c){
     if (state[`player${state.turn}_captures`] == 5){
+        turn.textContent = `Player ${state.turn} wins by captures!`
         recordHistory(`Player ${state.turn} wins by capturing five pairs.`)
+        state[`player${state.turn}_wins`] += 1
+        state.game_won = true;
+        state.last_capture = []
+        state.last_placement = []
     }
     else {
         const directions = ["m-r", "b-m", "b-r", "b-l"];
@@ -213,4 +218,33 @@ function undo() {
     saveState()
 }
 
-export { place, winCheck, countDirection, removalCheck, remove, undo };
+function initInstructions() {
+    const trigger = document.querySelector(".instructions-trigger");
+    const popup = document.querySelector("#instructions-popup.popup-menu");
+    if (!trigger || !popup) return;
+
+    const closeButton = popup.querySelector(".popup-close");
+
+    function setOpen(open, returnFocus = false) {
+        trigger.setAttribute("aria-expanded", String(open));
+        popup.hidden = !open;
+        if (!open && returnFocus) trigger.focus();
+    }
+
+    trigger.addEventListener("click", () => setOpen(trigger.getAttribute("aria-expanded") !== "true"));
+    closeButton.addEventListener("click", () => setOpen(false, true));
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && trigger.getAttribute("aria-expanded") === "true") {
+            event.preventDefault();
+            setOpen(false, true);
+        }
+    });
+    document.addEventListener("pointerdown", (event) => {
+        if (!trigger.parentElement.contains(event.target)) setOpen(false);
+    });
+}
+
+const initHowTo = initInstructions;
+
+export { place, winCheck, countDirection, removalCheck, remove, undo, initInstructions, initHowTo };

@@ -1,5 +1,5 @@
 import {state} from './state.js'
-import { place } from './board.js'
+import { place, initInstructions } from './board.js'
 import { loadLocalState } from './rendering.js'
 import { getPieceCustomization, initCustomize } from './customization.js'
 
@@ -139,6 +139,7 @@ export function renderSavedBoard() {
 boardGenerator(board)
 renderSavedBoard();
 initCustomize();
+initInstructions();
 document.addEventListener("piece-customization-change", () => {
     document.querySelectorAll(".piece").forEach((piece) => piece.remove());
     renderSavedBoard();
