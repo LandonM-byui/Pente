@@ -1,39 +1,7 @@
-:root {
-  font-family: "Avenir Next", Avenir, "Segoe UI", sans-serif;
-  color: #30362f;
-  background: #f5f2e9;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  --ink: #30362f;
-  --muted: #74796f;
-  --green: #52694f;
-  --line: #dedacd;
-  --paper: #fffefa;
-  --wood: #eacb8d;
-  --player-1-color: #26342e;
-  --player-2-color: #fffdf6;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background: #f5f2e9;
-}
-
-button {
-  font: inherit;
-}
-
 header {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
 }
-
 
 .game-shell {
   width: min(1120px, calc(100% - 48px));
@@ -507,16 +475,5 @@ header {
 
   .game-controls {
     grid-column: auto;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }
