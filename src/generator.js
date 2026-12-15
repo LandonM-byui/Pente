@@ -23,32 +23,32 @@ function boardGenerator(board) {
     svg.append(background)
 
     let index = 0
-    for (let y = 0; y < BOARD_SIZE; y++) {
-        for (let x = 0; x < BOARD_SIZE; x++) {
-            const tile = tileGenerator(x, y, index)
-            if (x === 0 && y === 0) {
+    for (let row = 0; row < BOARD_SIZE; row++) {
+        for (let col = 0; col < BOARD_SIZE; col++) {
+            const tile = tileGenerator(col, row, index)
+            if (col === 0 && row === 0) {
                 tile.append(lineGenerator(5, 5, 10, 5))
                 tile.append(lineGenerator(5, 5, 5, 10))
-            } else if (x === 0 && y === BOARD_SIZE - 1) {
+            } else if (col === 0 && row === BOARD_SIZE - 1) {
                 tile.append(lineGenerator(5, 5, 10, 5))
                 tile.append(lineGenerator(5, 5, 5, 0))
-            } else if (x === BOARD_SIZE - 1 && y === 0) {
+            } else if (col === BOARD_SIZE - 1 && row === 0) {
                 tile.append(lineGenerator(0, 5, 5, 5))
                 tile.append(lineGenerator(5, 5, 5, 10))
-            } else if (x === BOARD_SIZE - 1 && y === BOARD_SIZE - 1) {
+            } else if (col === BOARD_SIZE - 1 && row === BOARD_SIZE - 1) {
                 tile.append(lineGenerator(0, 5, 5, 5))
                 tile.append(lineGenerator(5, 0, 5, 5))
             } else {
-                if (x < BOARD_SIZE - 1) {
+                if (col < BOARD_SIZE - 1) {
                     tile.append(lineGenerator(5, 5, 10, 5))
                 }
-                if (x > 0) {
+                if (col > 0) {
                     tile.append(lineGenerator(0, 5, 5, 5))
                 }
-                if (y < BOARD_SIZE - 1) {
+                if (row < BOARD_SIZE - 1) {
                     tile.append(lineGenerator(5, 5, 5, 10))
                 }
-                if (y > 0) {
+                if (row > 0) {
                     tile.append(lineGenerator(5, 0, 5, 5))
                 }
             }
@@ -60,25 +60,25 @@ function boardGenerator(board) {
     board.append(svg)
 }
 
-function tileGenerator(x, y, id) {
+function tileGenerator(col, row, id) {
     const tile = document.createElementNS(SVG_NAMESPACE, "g")
-    tile.setAttribute("transform", `translate(${x * CELL_SIZE},${y * CELL_SIZE})`)
+    tile.setAttribute("transform", `translate(${col * CELL_SIZE},${row * CELL_SIZE})`)
     tile.append(rectGenerator(id))
-    if (((x != 0) && (y != 0) && ((x <= 17) && (y <= 17)))){
-        tile.addEventListener("click",() => {place(y - 1, x - 1)})
-        state.shown_board[y-1][x-1] = tile
+    if (((col != 0) && (row != 0) && ((col <= 17) && (row <= 17)))){
+        tile.addEventListener("click",() => {place(row - 1, col - 1)})
+        state.shown_board[row-1][col-1] = tile
     }
     return tile
 }
 
-export function placePiece(r, c, p) {
+export function placePiece(row, col, p) {
     const customization = getPieceCustomization()[p];
     const piece = pieceGenerator(customization.shape);
     piece.classList.add("piece", `player-${p}`);
     piece.style.setProperty("--piece-color", customization.color);
     piece.setAttribute("pointer-events", "none");
 
-    state.shown_board[r][c].append(piece);
+    state.shown_board[row][col].append(piece);
 }
 
 function pieceGenerator(shape) {
@@ -100,8 +100,8 @@ function pieceGenerator(shape) {
     return piece;
 }
 
-export function removePiece(r,c) {
-            state.shown_board[r][c].querySelector(".piece")?.remove();
+export function removePiece(row, col) {
+            state.shown_board[row][col].querySelector(".piece")?.remove();
 }
 
 function rectGenerator(id) {

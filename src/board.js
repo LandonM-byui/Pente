@@ -32,27 +32,27 @@ renderHistory();
 
 undoButton.addEventListener("click", undo);
 
-function place(r, c){
+function place(row, col){
     if (!state.game_won){   
-        if (state.board[r][c] == 0) {
-            state.last_placement.push([r, c])
+        if (state.board[row][col] == 0) {
+            state.last_placement.push([row, col])
             state.last_capture.push([])
-            recordHistory(`Player ${state.turn} placed at row ${r + 1}, column ${c + 1}.`)
+            recordHistory(`Player ${state.turn} placed at row ${row + 1}, column ${col + 1}.`)
             switch (state.turn){
                 case 1:
-                    state.board[r][c] = 1;
-                    placePiece(r,c,1)
-                    removalCheck(r, c)
+                    state.board[row][col] = 1;
+                    placePiece(row, col, 1)
+                    removalCheck(row, col)
                     turn.textContent = `Player 2's turn`
-                    winCheck(r, c)
+                    winCheck(row, col)
                     state.turn = 2;
                     break;
                 case 2:
-                    state.board[r][c] = 2;
-                    placePiece(r,c,2)
-                    removalCheck(r,c)
+                    state.board[row][col] = 2;
+                    placePiece(row, col, 2)
+                    removalCheck(row, col)
                     turn.textContent = `Player 1's turn`
-                    winCheck(r, c)
+                    winCheck(row, col)
                     state.turn = 1;
                     break;
             }
@@ -60,7 +60,7 @@ function place(r, c){
             saveState()
         }
         else{
-            recordHistory(`No move: row ${r + 1}, column ${c + 1} is already occupied.`)
+            recordHistory(`No move: row ${row + 1}, column ${col + 1} is already occupied.`)
             saveState()
         }
     }
@@ -70,7 +70,7 @@ function place(r, c){
     }
 }
 
-function winCheck(r, c){
+function winCheck(row, col){
     if (state[`player${state.turn}_captures`] == 5){
         turn.textContent = `Player ${state.turn} wins by captures!`
         recordHistory(`Player ${state.turn} wins by capturing five pairs.`)
@@ -85,8 +85,8 @@ function winCheck(r, c){
         for (const key of directions) {
             let count = 1;
 
-            count += countDirection(r, c, check[key][0], check[key][1]);
-            count += countDirection(r, c, -check[key][0], -check[key][1]);
+            count += countDirection(row, col, check[key][0], check[key][1]);
+            count += countDirection(row, col, -check[key][0], -check[key][1]);
 
             if (count >= 5) {
                 turn.textContent = `Player ${state.turn} wins!`
@@ -102,33 +102,33 @@ function winCheck(r, c){
 
 }
 
-function countDirection(r, c, dr, dc) {
+function countDirection(row, col, dRow, dCol) {
     let count = 0;
-    let row = r + dr;
-    let col = c + dc;
+    let nextRow = row + dRow;
+    let nextCol = col + dCol;
 
     while (
-        row >= 0 &&
-        row < state.board.length &&
-        col >= 0 &&
-        col < state.board[row].length &&
-        state.board[row][col] === state.turn
+        nextRow >= 0 &&
+        nextRow < state.board.length &&
+        nextCol >= 0 &&
+        nextCol < state.board[nextRow].length &&
+        state.board[nextRow][nextCol] === state.turn
     ) {
         count++;
-        row += dr;
-        col += dc;
+        nextRow += dRow;
+        nextCol += dCol;
     }
 
     return count;
 }
 
-function removalCheck(r,c,current=null, list = []){
-    if (current === null){
+function removalCheck(row, col, direction=null, list = []){
+    if (direction === null){
         for (let key in check){
-            if ((r + check[key][0] >= 0) && (c + check[key][1] >= 0) && (r + check[key][0] <= state.board.length -1) && (c + check[key][1] <= state.board[r].length -1)) {
-                if ((state.board[r + check[key][0]][c + check[key][1]] != state.turn) && ((state.board[r + check[key][0]][c + check[key][1]] != 0))){
+            if ((row + check[key][0] >= 0) && (col + check[key][1] >= 0) && (row + check[key][0] <= state.board.length -1) && (col + check[key][1] <= state.board[row].length -1)) {
+                if ((state.board[row + check[key][0]][col + check[key][1]] != state.turn) && ((state.board[row + check[key][0]][col + check[key][1]] != 0))){
                     
-                    let removal = removalCheck(r + check[key][0], c + check[key][1], check[key], [[r + check[key][0],c + check[key][1]]])
+                    let removal = removalCheck(row + check[key][0], col + check[key][1], check[key], [[row + check[key][0], col + check[key][1]]])
                     if (removal !== null && removal.length == 2){
                         remove(removal)
                     }
@@ -137,12 +137,12 @@ function removalCheck(r,c,current=null, list = []){
         }
     }
     else {
-        if ((r + current[0] >= 0) && (c + current[1] >= 0) && (r + current[0] <= state.board.length - 1) && (c + current[1] <= state.board[r].length -1)) {
-            if ((state.board[r + current[0]][c + current[1]] != state.turn) && ((state.board[r + current[0]][c + current[1]] != 0))){
-                list.push([r + current[0], c + current[1]])
-                return removalCheck(r + current[0], c + current[1], current, list)
+        if ((row + direction[0] >= 0) && (col + direction[1] >= 0) && (row + direction[0] <= state.board.length - 1) && (col + direction[1] <= state.board[row].length -1)) {
+            if ((state.board[row + direction[0]][col + direction[1]] != state.turn) && ((state.board[row + direction[0]][col + direction[1]] != 0))){
+                list.push([row + direction[0], col + direction[1]])
+                return removalCheck(row + direction[0], col + direction[1], direction, list)
             }
-            else if (state.board[r + current[0]][c + current[1]] == state.turn){
+            else if (state.board[row + direction[0]][col + direction[1]] == state.turn){
                 return list;
             }
         }
@@ -170,14 +170,15 @@ function reset(){
     saveState()
 }
 
-function remove(coords){
-    state.last_capture.at(-1).push(coords)
+function remove(captureSet){
+    state.last_capture.at(-1).push(captureSet)
 
-    state.board[coords[0][0]][coords[0][1]] = 0;
-    removePiece(coords[0][0],coords[0][1])
+    const [[firstRow, firstCol], [secondRow, secondCol]] = captureSet;
+    state.board[firstRow][firstCol] = 0;
+    removePiece(firstRow, firstCol)
 
-    state.board[coords[1][0]][coords[1][1]] = 0;
-    removePiece(coords[1][0],coords[1][1])
+    state.board[secondRow][secondCol] = 0;
+    removePiece(secondRow, secondCol)
 
     state[`player${state.turn}_captures`] += 1;
     updateCaptureDisplay(state.turn);
